@@ -1,0 +1,16 @@
+Cart351Mongo/.gitignore
+Cart351Mongo/.vscode/settings.json
+Cart351Mongo/static/css/base.css
+Cart351Mongo/static/images/nine.png
+Cart351Mongo/static/images/one.png
+Cart351Mongo/static/images/seven.png
+Cart351Mongo/static/images/seventeen.png
+Cart351Mongo/static/images/ten.png
+Cart351Mongo/static/images/thirteen.png
+Cart351Mongo/static/images/three.png
+Cart351Mongo/templates/base.html
+Cart351Mongo/templates/index.html
+Cart351Mongo/templates/testIds.html
+Cart351Mongo/templates/testInsert.html
+Cart351Mongo/templates/viewResults.html
+Cart351Mongo/testMongo.py
