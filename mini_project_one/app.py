@@ -1,11 +1,19 @@
-
 from flask import Flask, render_template, request, jsonify
+from flask_pymongo import PyMongo
+from dotenv import load_dotenv
 import json
 import os
 from datetime import datetime, timezone
 from uuid import uuid4
 
+# Load the MongoDB connection string from the .env file
+load_dotenv()
+
 app = Flask(__name__)
+
+# Connect Flask to MongoDB Atlas
+app.config["MONGO_URI"] = os.getenv("MONGO_URI")
+mongo = PyMongo(app)
 
 # Location of our JSON file
 DATA_FILE = os.path.join(app.root_path, "data", "stars.json")
@@ -81,6 +89,12 @@ def add_star():
         "star": new_star
     }), 201
 
+
+# Temporary route to check the database connection
+@app.route("/testDB")
+def test_db():
+    collections = mongo.db.list_collection_names()
+    return jsonify({"connected": True, "collections": collections})
 
 if __name__ == "__main__":
     app.run(debug=True)

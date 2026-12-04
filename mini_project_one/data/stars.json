@@ -1,0 +1,146 @@
+[
+    {
+        "id": "dd340b3b-e51b-40c3-afed-eabe4f37b760",
+        "thought": "I wonder if this manual api call will work?",
+        "emotion": "hope",
+        "created_at": "2026-11-15T05:40:35.768416+00:00"
+    },
+    {
+        "id": "72ab64f5-af21-49c3-b96d-058f494fccc2",
+        "thought": "I hope tomorrow is better.",
+        "emotion": "hope",
+        "created_at": "2026-11-15T19:47:42.911637+00:00"
+    },
+    {
+        "id": "7bcbb5e7-fcb9-42b1-98ec-b59cfbf8df46",
+        "thought": "i miss og minecraft",
+        "emotion": "nostalgia",
+        "created_at": "2026-11-15T19:48:00.503878+00:00"
+    },
+    {
+        "id": "ffac47d5-65a8-4286-9b7f-d561f0bc64fa",
+        "thought": "i miss og valorant",
+        "emotion": "nostalgia",
+        "created_at": "2026-11-15T19:48:09.904688+00:00"
+    },
+    {
+        "id": "abe9cc74-96c6-4a31-8dbb-3a496aac233b",
+        "thought": "nutella",
+        "emotion": "joy",
+        "created_at": "2026-11-15T20:22:24.536340+00:00"
+    },
+    {
+        "id": "50ec0d28-31de-405d-a096-2103065222e5",
+        "thought": "hot chocolate on a cozy winter night",
+        "emotion": "joy",
+        "created_at": "2026-11-15T20:44:33.676966+00:00"
+    },
+    {
+        "id": "8c09e481-c242-4add-b370-7cb7931c7b7f",
+        "thought": "feeling homesick",
+        "emotion": "sadness",
+        "created_at": "2026-11-15T20:49:31.235648+00:00"
+    },
+    {
+        "id": "85d0c8db-3134-4165-b68f-988711333746",
+        "thought": "i love christmas",
+        "emotion": "calm",
+        "created_at": "2026-11-15T21:24:27.477254+00:00"
+    },
+    {
+        "id": "895ae447-e683-4a43-ab41-841caed27070",
+        "thought": "i hope i pass my midterms",
+        "emotion": "hope",
+        "created_at": "2026-11-15T21:24:58.467211+00:00"
+    },
+    {
+        "id": "046f6271-e732-4b78-b57b-516cb9af253b",
+        "thought": "i hate friend beef",
+        "emotion": "sadness",
+        "created_at": "2026-11-15T21:27:21.718437+00:00"
+    },
+    {
+        "id": "67d3e2c2-5a37-4b07-abc5-b0de6c45536f",
+        "thought": "I'm excited but nervous about tomorrow",
+        "emotion": "hope",
+        "created_at": "2026-11-15T22:30:22.065854+00:00"
+    },
+    {
+        "id": "993d515a-004e-4c80-9b7a-8a41685f01d1",
+        "thought": "my leg day went amazing",
+        "emotion": "joy",
+        "created_at": "2026-11-16T00:11:08.504734+00:00"
+    },
+    {
+        "id": "5833db46-737a-4887-b08a-22215128e2d5",
+        "thought": "minecraft music",
+        "emotion": "nostalgia",
+        "created_at": "2026-11-16T00:12:10.679103+00:00"
+    },
+    {
+        "id": "8ee13654-0068-4325-a34c-929d0dafaf28",
+        "thought": "Hoping for a good grade >.<",
+        "emotion": "hope",
+        "created_at": "2026-11-16T00:13:43.873318+00:00"
+    },
+    {
+        "id": "95aa9a27-7e3f-4fe8-ba38-6466de8f7666",
+        "thought": "Im going to see my best friend on Monday!",
+        "emotion": "joy",
+        "created_at": "2026-11-16T00:17:18.371401+00:00"
+    },
+    {
+        "id": "cababdb8-2a8b-41a5-8ae6-869ca5b5cf8a",
+        "thought": "I love sushi <3",
+        "emotion": "joy",
+        "created_at": "2026-11-16T00:17:47.628396+00:00"
+    },
+    {
+        "id": "0f83a4bc-0bdc-44c8-b831-b62de21d6618",
+        "thought": "My friends went to super aqua club without me",
+        "emotion": "loneliness",
+        "created_at": "2026-11-16T00:18:21.198600+00:00"
+    },
+    {
+        "id": "a17a509c-87f9-4b61-8feb-ca76d6bd7936",
+        "thought": "Kak ger",
+        "emotion": "sadness",
+        "created_at": "2026-11-16T00:18:43.212721+00:00"
+    },
+    {
+        "id": "20ac7630-18cb-4b3b-8167-05afb73e4885",
+        "thought": "I miss my friends back in Aleppo...",
+        "emotion": "nostalgia",
+        "created_at": "2026-11-16T00:19:15.350278+00:00"
+    },
+    {
+        "id": "075b0b5e-a0cd-4575-a804-d2a60553341c",
+        "thought": "Music helps me calm down",
+        "emotion": "calm",
+        "created_at": "2026-11-16T00:20:22.512113+00:00"
+    },
+    {
+        "id": "eee2d2f7-81a8-47c0-85c7-37624df1f408",
+        "thought": "This movie made me cry",
+        "emotion": "sadness",
+        "created_at": "2026-11-16T00:20:47.432316+00:00"
+    },
+    {
+        "id": "81cbfcca-9926-4f55-a098-6ed92c8bcac5",
+        "thought": "I feel like naruto right now",
+        "emotion": "loneliness",
+        "created_at": "2026-11-16T00:21:37.223517+00:00"
+    },
+    {
+        "id": "6dc139c4-967f-4704-9da4-37e7208395ae",
+        "thought": "My wrist hurts from doing this project",
+        "emotion": "sadness",
+        "created_at": "2026-11-16T02:05:58.578028+00:00"
+    },
+    {
+        "id": "caf9ec7b-6d83-4fa4-8930-cb115a7bc68c",
+        "thought": "im grateful for my family and friends",
+        "emotion": "joy",
+        "created_at": "2026-11-16T02:06:34.449862+00:00"
+    }
+]
