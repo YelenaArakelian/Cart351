@@ -421,10 +421,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       skyMessage.textContent =
         "Your star has found its place in the sky. Somewhere, someone might feel the same way.";
-
-      newStarId = null;
-
-      newStarId = null;
     } catch (error) {
       console.error("Submission error:", error);
 
