@@ -15,7 +15,10 @@ app = Flask(__name__)
 app.config["MONGO_URI"] = os.getenv("MONGO_URI")
 mongo = PyMongo(app)
 
-# Location of our JSON file
+# The MongoDB collection that stores every star
+stars_collection = mongo.db.stars
+
+# Old JSON file from Mini-Project One (only used to import the old stars)
 DATA_FILE = os.path.join(app.root_path, "data", "stars.json")
 
 EMOTIONS = [
@@ -24,21 +27,11 @@ EMOTIONS = [
 ]
 
 
-# Read existing submissions
-def load_stars():
-    if not os.path.exists(DATA_FILE):
-        return []
-
-    with open(DATA_FILE, "r", encoding="utf-8") as file:
-        return json.load(file)
-
-
-# Save submissions to JSON
-def save_stars(stars):
-    os.makedirs(os.path.dirname(DATA_FILE), exist_ok=True)
-
-    with open(DATA_FILE, "w", encoding="utf-8") as file:
-        json.dump(stars, file, indent=4, ensure_ascii=False)
+# Turn a star from MongoDB into something JavaScript can read
+def format_star(star):
+    # MongoDB gives back the date as a Python datetime, so we turn it into text
+    star["created_at"] = star["created_at"].replace(tzinfo=timezone.utc).isoformat()
+    return star
 
 
 # Homepage
@@ -47,10 +40,16 @@ def home():
     return render_template("index.html")
 
 
-# Retrieve all saved stars
+# Retrieve saved stars from MongoDB
 @app.route("/api/stars", methods=["GET"])
 def get_stars():
-    return jsonify(load_stars())
+    stars = []
+
+    # this query returns all stars, sorted by creation date (oldest first)
+    for star in stars_collection.find({}, {"_id": 0}).sort("created_at", 1):
+        stars.append(format_star(star))
+
+    return jsonify(stars)
 
 
 # Receive and save a new star
@@ -77,17 +76,36 @@ def add_star():
         "id": str(uuid4()),
         "thought": thought,
         "emotion": emotion,
-        "created_at": datetime.now(timezone.utc).isoformat()
+        "created_at": datetime.now(timezone.utc)
     }
 
-    stars = load_stars()
-    stars.append(new_star)
-    save_stars(stars)
+    # this inserts the new star into the MongoDB collection
+    stars_collection.insert_one(new_star.copy())
 
     return jsonify({
         "message": "Your star has been saved!",
-        "star": new_star
+        "star": format_star(new_star)
     }), 201
+
+
+# this route imports stars from a JSON file into MongoDB
+@app.route("/importJSON")
+def import_json():
+    with open(DATA_FILE, "r", encoding="utf-8") as file:
+        old_stars = json.load(file)
+
+    imported = 0
+
+    for star in old_stars:
+        # Skip stars that are already in the database
+        if stars_collection.find_one({"id": star["id"]}):
+            continue
+
+        star["created_at"] = datetime.fromisoformat(star["created_at"])
+        stars_collection.insert_one(star)
+        imported += 1
+
+    return jsonify({"imported": imported})
 
 
 # Temporary route to check the database connection
@@ -95,6 +113,7 @@ def add_star():
 def test_db():
     collections = mongo.db.list_collection_names()
     return jsonify({"connected": True, "collections": collections})
+
 
 if __name__ == "__main__":
     app.run(debug=True)
