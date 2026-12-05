@@ -3,6 +3,7 @@ from flask_pymongo import PyMongo
 from dotenv import load_dotenv
 import json
 import os
+import re
 from datetime import datetime, timezone, timedelta
 from uuid import uuid4
 
@@ -25,6 +26,64 @@ EMOTIONS = [
     "hope", "joy", "nostalgia",
     "sadness", "loneliness", "calm"
 ]
+# this list of common words is used to filter out unimportant words when looking for echoes aka shared words between stars
+COMMON_WORDS = [
+    "the", "and", "but", "for", "are", "was", "were", "this", "that", "with",
+    "have", "has", "had", "not", "you", "your", "its", "him", "her", "she",
+    "they", "them", "their", "there", "here", "our", "out", "off", "over",
+    "from", "into", "about", "than", "then", "too", "all", "any", "some",
+    "what", "when", "where", "who", "how", "why", "can", "will", "would",
+    "could", "should", "just", "really", "very", "also", "even", "still",
+    "get", "got", "going", "been", "being", "did", "does", "doing", "dont",
+    "cant", "ive", "feel", "feeling", "felt", "like", "now", "today",
+    "one", "more", "much", "make", "made", "want", "know", "think",
+    "thing", "things", "lot", "bit", "yes", "yeah", "see", "because"
+]
+
+
+# Split a thought into its meaningful words
+def get_meaningful_words(text):
+    words = re.findall(r"[a-z]+", text.lower())
+    meaningful = set()
+
+    for word in words:
+        if len(word) > 2 and word not in COMMON_WORDS:
+            meaningful.add(word)
+
+    return meaningful
+
+
+# Look for a stranger's star that shares a word with the new star
+def find_echo(new_star):
+    new_words = get_meaningful_words(new_star["thought"])
+
+    if not new_words:
+        return None
+
+    best_match = None
+
+    # $ne = "not equal", so the new star can't echo itself
+    for star in stars_collection.find({"id": {"$ne": new_star["id"]}}, {"_id": 0}):
+        shared_words = new_words & get_meaningful_words(star["thought"])
+
+        if not shared_words:
+            continue
+
+        match = {
+            "id": star["id"],
+            "word": max(shared_words, key=len),  # the longest shared word
+            "created_at": star["created_at"].replace(tzinfo=timezone.utc).isoformat()
+        }
+
+        # A stranger who chose a DIFFERENT emotion is the most surprising echo
+        if star["emotion"] != new_star["emotion"]:
+            return match
+
+        # Otherwise keep the first same-emotion match as a backup
+        if best_match is None:
+            best_match = match
+
+    return best_match
 
 
 # Turn a star from MongoDB into something JavaScript can read
@@ -106,11 +165,14 @@ def add_star():
     # this inserts the new star into the MongoDB collection
     stars_collection.insert_one(new_star.copy())
 
+    # Look for a stranger who wrote something similar
+    echo = find_echo(new_star)
+
     return jsonify({
         "message": "Your star has been saved!",
-        "star": format_star(new_star)
+        "star": format_star(new_star),
+        "echo": echo
     }), 201
-
 
 # this route imports stars from a JSON file into MongoDB
 @app.route("/importJSON")

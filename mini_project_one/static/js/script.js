@@ -193,6 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     element.type = "button";
     element.className = "data-star";
+    element.dataset.id = star.id; // this is used to identify the newly added star for animation
 
     element.style.left = position.x + "%";
     element.style.top = position.y + "%";
@@ -343,6 +344,37 @@ document.addEventListener("DOMContentLoaded", () => {
     return svg;
   }
 
+  // Draw a glowing thread between the new star and its echo
+  function showEcho(newId, echo) {
+    const start = getStarPosition({ id: newId }, 0);
+    const end = getStarPosition({ id: echo.id }, 0);
+
+    const svg = createConnectionLayer();
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+
+    line.setAttribute("x1", start.x);
+    line.setAttribute("y1", start.y);
+    line.setAttribute("x2", end.x);
+    line.setAttribute("y2", end.y);
+
+    // pathLength="1" makes the drawing animation work for any line length
+    line.setAttribute("pathLength", "1");
+    line.classList.add("echo-line");
+
+    svg.appendChild(line);
+
+    // Wait for the new star to finish rising before the echo appears
+    setTimeout(() => {
+      starfield.appendChild(svg);
+
+      const echoStar = starfield.querySelector(`[data-id="${echo.id}"]`);
+
+      if (echoStar) {
+        echoStar.classList.add("echo-star");
+      }
+    }, 2200);
+  }
+
   // Retrieve submissions from Flask
   async function loadStars() {
     skyMessage.textContent = "";
@@ -481,14 +513,28 @@ document.addEventListener("DOMContentLoaded", () => {
       // Open the collective sky
       showSection(skySection);
 
-      // Open the collective sky
-      showSection(skySection);
-
       // Load the stars and animate the new one
       await loadStars();
 
-      skyMessage.textContent =
-        "Your star has found its place in the sky. Somewhere, someone might feel the same way.";
+      if (result.echo) {
+        // Turn the echo's date into words, for example "November 15"
+        const echoDate = new Date(result.echo.created_at).toLocaleDateString(
+          "en-CA",
+          {
+            month: "long",
+            day: "numeric",
+          },
+        );
+
+        skyMessage.textContent = `Your star found an echo. On ${echoDate}, a stranger also wrote about "${result.echo.word}". Select the glowing star to read it.`;
+
+        showEcho(result.star.id, result.echo);
+      } else {
+        skyMessage.textContent =
+          "Your star has found its place in the sky. Somewhere, someone might feel the same way.";
+      }
+
+      newStarId = null;
     } catch (error) {
       console.error("Submission error:", error);
 

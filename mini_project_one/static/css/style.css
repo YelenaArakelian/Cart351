@@ -501,6 +501,43 @@ body:has(#starFormSection:not([hidden])) {
   animation: drawConstellation 1.5s ease-out;
 }
 
+/* ECHOES */
+
+/* Golden thread that draws itself from the new star to its echo */
+.echo-line {
+  stroke: #fff4d6;
+  stroke-width: 0.25;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 2px #fff4d6);
+  animation: drawEcho 2.5s ease-out forwards;
+}
+
+@keyframes drawEcho {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The stranger's star pulses so the visitor notices it */
+.data-star.echo-star {
+  animation: echoGlow 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes echoGlow {
+  from {
+    box-shadow:
+      0 0 8px var(--star-color),
+      0 0 18px var(--star-color);
+  }
+  to {
+    box-shadow:
+      0 0 0 4px rgba(255, 255, 255, 0.5),
+      0 0 25px var(--star-color),
+      0 0 50px var(--star-color);
+  }
+}
+
 /* SELECTED STAR DETAILS */
 
 #starDetails {
