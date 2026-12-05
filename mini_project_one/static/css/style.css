@@ -355,6 +355,35 @@ body:has(#starFormSection:not([hidden])) {
   text-align: center;
 }
 
+/* ~EMOTION LEGEND~ */
+
+.emotion-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+  margin: 18px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emotion-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d2d4e9;
+  font-size: 13px;
+}
+
+/* Small glowing dot in the emotion's colour */
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot-color);
+  box-shadow: 0 0 8px var(--dot-color);
+}
+
 /* STARFIELD */
 
 #starfield {
