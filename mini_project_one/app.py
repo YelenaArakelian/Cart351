@@ -3,7 +3,7 @@ from flask_pymongo import PyMongo
 from dotenv import load_dotenv
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from uuid import uuid4
 
 # Load the MongoDB connection string from the .env file
@@ -40,17 +40,41 @@ def home():
     return render_template("index.html")
 
 
-# Retrieve saved stars from MongoDB
+# Retrieve saved stars from MongoDB, filtered by what the visitor chose
 @app.route("/api/stars", methods=["GET"])
 def get_stars():
+    query = {}
+
+    # Emotion filter, for example /api/stars?emotion=hope
+    emotion = request.args.get("emotion")
+
+    if emotion in EMOTIONS:
+        query["emotion"] = emotion
+
+    # Night filter, for example /api/stars?date=2026-12-05&offset=300
+    date_text = request.args.get("date")
+
+    if date_text:
+        try:
+            # offset = how many minutes the visitor's time zone is behind UTC
+            offset = int(request.args.get("offset", 0))
+
+            # Midnight of the chosen day in the visitor's time zone
+            day_start = datetime.strptime(date_text, "%Y-%m-%d") + timedelta(minutes=offset)
+        except ValueError:
+            return jsonify({"error": "Invalid date."}), 400
+
+        day_end = day_start + timedelta(days=1)
+
+        # this query finds stars that were created on the chosen day in the visitor's time zone
+        query["created_at"] = {"$gte": day_start, "$lt": day_end}
+
     stars = []
 
-    # this query returns all stars, sorted by creation date (oldest first)
-    for star in stars_collection.find({}, {"_id": 0}).sort("created_at", 1):
+    for star in stars_collection.find(query, {"_id": 0}).sort("created_at", 1):
         stars.append(format_star(star))
 
     return jsonify(stars)
-
 
 # Receive and save a new star
 @app.route("/api/stars", methods=["POST"])

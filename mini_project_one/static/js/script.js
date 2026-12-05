@@ -75,6 +75,51 @@ document.addEventListener("DOMContentLoaded", () => {
   // ID of the most recently submitted star
   let newStarId = null;
 
+  // this is used to filter the stars by emotion or date
+  let filterEmotion = "";
+  let filterDate = "";
+
+  const legendButtons = document.querySelectorAll(".legend-btn");
+  const dateFilter = document.getElementById("dateFilter");
+  const allNightsBtn = document.getElementById("allNightsBtn");
+
+  // Show which emotion button is selected
+  function setActiveLegendButton(emotion) {
+    legendButtons.forEach((button) => {
+      button.classList.toggle("active", button.dataset.emotion === emotion);
+    });
+  }
+
+  // Clicking an emotion filters the sky
+  legendButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      filterEmotion = button.dataset.emotion;
+      setActiveLegendButton(filterEmotion);
+      loadStars();
+    });
+  });
+
+  // Choosing a date shows that night's sky
+  dateFilter.addEventListener("change", () => {
+    filterDate = dateFilter.value;
+    loadStars();
+  });
+
+  // Go back to every night
+  allNightsBtn.addEventListener("click", () => {
+    dateFilter.value = "";
+    filterDate = "";
+    loadStars();
+  });
+
+  // Remove all filters (used after leaving a new star)
+  function resetFilters() {
+    filterEmotion = "";
+    filterDate = "";
+    dateFilter.value = "";
+    setActiveLegendButton("");
+  }
+
   // Show one page at a time
   function showSection(section) {
     home.hidden = true;
@@ -303,7 +348,19 @@ document.addEventListener("DOMContentLoaded", () => {
     skyMessage.textContent = "";
 
     try {
-      const response = await fetch("/api/stars");
+      // this builds the query string for the API request based on the selected filters
+      const params = new URLSearchParams();
+
+      if (filterEmotion) {
+        params.append("emotion", filterEmotion);
+      }
+
+      if (filterDate) {
+        params.append("date", filterDate);
+        params.append("offset", new Date().getTimezoneOffset());
+      }
+
+      const response = await fetch("/api/stars?" + params.toString());
 
       if (!response.ok) {
         throw new Error("Could not retrieve stars.");
@@ -318,8 +375,13 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (stars.length === 0) {
-        skyMessage.textContent =
-          "The sky is empty. Be the first to leave a star.";
+        if (filterEmotion || filterDate) {
+          skyMessage.textContent =
+            "The sky was quiet here. No stars match this choice.";
+        } else {
+          skyMessage.textContent =
+            "The sky is empty. Be the first to leave a star.";
+        }
         return;
       }
 
@@ -412,6 +474,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       starForm.reset();
       formMessage.textContent = "";
+
+      // Show every star so the new one is visible
+      resetFilters();
+
+      // Open the collective sky
+      showSection(skySection);
 
       // Open the collective sky
       showSection(skySection);

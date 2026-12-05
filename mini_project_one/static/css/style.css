@@ -354,17 +354,68 @@ body:has(#starFormSection:not([hidden])) {
   line-height: 1.6;
   text-align: center;
 }
-
-/* ~EMOTION LEGEND~ */
+/* EMOTION LEGEND / FILTER */
 
 .emotion-legend {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 22px;
+  gap: 10px;
   margin: 18px auto 0;
-  padding: 0;
-  list-style: none;
+}
+
+/* Smaller, quieter version of the general buttons */
+.legend-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: rgba(18, 29, 54, 0.7);
+  border: 1px solid transparent;
+  color: #d2d4e9;
+  font-size: 13px;
+}
+
+/* The emotion currently selected */
+.legend-btn.active {
+  background: rgba(102, 87, 159, 0.6);
+  border-color: #e0d4ff;
+  box-shadow: 0 0 12px rgba(182, 168, 217, 0.7);
+}
+
+/* Small glowing dot in the emotion's colour */
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot-color);
+  box-shadow: 0 0 8px var(--dot-color);
+}
+
+/* NIGHT FILTER */
+
+.night-filter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  color: #d2d4e9;
+  font-size: 13px;
+}
+
+#dateFilter {
+  padding: 6px 10px;
+  background: rgba(18, 29, 54, 0.85);
+  border: 1px solid #b6a8d9;
+  color: #f1efff;
+  font-family: "MyCustomFont", Georgia, serif;
+  color-scheme: dark; /* makes the calendar popup dark too */
+}
+
+#allNightsBtn {
+  padding: 7px 14px;
+  font-size: 12px;
 }
 
 .emotion-legend li {

@@ -77,27 +77,59 @@
         Each star represents an anonymous submission. Select a star to read it.
       </p>
 
-      <!-- Colour legend: what each star colour means -->
-      <ul class="emotion-legend">
-        <li style="--dot-color: #95f5a3">
+      <!-- Emotion filter: the legend doubles as filter buttons -->
+      <div class="emotion-legend">
+        <button class="legend-btn active" data-emotion="">All</button>
+        <button
+          class="legend-btn"
+          data-emotion="hope"
+          style="--dot-color: #95f5a3"
+        >
           <span class="legend-dot"></span>Hope
-        </li>
-        <li style="--dot-color: #ffd4a8">
+        </button>
+        <button
+          class="legend-btn"
+          data-emotion="joy"
+          style="--dot-color: #ffd4a8"
+        >
           <span class="legend-dot"></span>Joy
-        </li>
-        <li style="--dot-color: #c6a8f0">
+        </button>
+        <button
+          class="legend-btn"
+          data-emotion="nostalgia"
+          style="--dot-color: #c6a8f0"
+        >
           <span class="legend-dot"></span>Nostalgia
-        </li>
-        <li style="--dot-color: #729bda">
+        </button>
+        <button
+          class="legend-btn"
+          data-emotion="sadness"
+          style="--dot-color: #729bda"
+        >
           <span class="legend-dot"></span>Sadness
-        </li>
-        <li style="--dot-color: #a1adbb">
+        </button>
+        <button
+          class="legend-btn"
+          data-emotion="loneliness"
+          style="--dot-color: #a1adbb"
+        >
           <span class="legend-dot"></span>Loneliness
-        </li>
-        <li style="--dot-color: #a4f3e9">
+        </button>
+        <button
+          class="legend-btn"
+          data-emotion="calm"
+          style="--dot-color: #a4f3e9"
+        >
           <span class="legend-dot"></span>Calm
-        </li>
-      </ul>
+        </button>
+      </div>
+
+      <!-- Night filter: choose which day's sky to see -->
+      <div class="night-filter">
+        <label for="dateFilter">Choose a night:</label>
+        <input type="date" id="dateFilter" />
+        <button id="allNightsBtn">All nights</button>
+      </div>
 
       <!-- Message displayed after submitting a star -->
       <p id="skyMessage" role="status"></p>
