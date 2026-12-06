@@ -439,9 +439,10 @@ body:has(#starFormSection:not([hidden])) {
 
 #starfield {
   position: relative;
-  width: 100%;
-  height: 600px;
-  margin: 15px auto 0;
+  width: 70%;
+  height: calc(100vh - 400px);
+  min-height: 400px;
+  margin: 40px auto 0;
   overflow: visible;
 }
 
@@ -450,20 +451,18 @@ body:has(#starFormSection:not([hidden])) {
 .data-star {
   position: absolute;
 
-  width: 14px;
-  height: 14px;
+  width: 10px;
+  height: 10px;
   padding: 0;
-
+  outline: 8px solid transparent;
   border: none;
   border-radius: 50%;
 
   background: var(--star-color);
-
   box-shadow:
-    0 0 8px var(--star-color),
-    0 0 18px var(--star-color),
-    0 0 30px var(--star-color);
-
+    0 0 5px var(--star-color),
+    0 0 12px var(--star-color),
+    0 0 20px var(--star-color);
   cursor: pointer;
   z-index: 2;
 

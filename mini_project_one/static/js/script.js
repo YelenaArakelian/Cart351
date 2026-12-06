@@ -177,16 +177,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
     return hash;
   }
-
-  function getStarPosition(star, index) {
-    const seed = hashString(star.id || String(index));
+  // attempt lets us try a different spot for the same star
+  function getStarPosition(star, index, attempt) {
+    const seed = hashString((star.id || String(index)) + attempt);
 
     return {
-      x: 8 + (seed % 84),
-      y: 10 + (Math.floor(seed / 97) % 78),
+      x: 5 + (seed % 90),
+      y: 6 + (Math.floor(seed / 97) % 88),
     };
   }
 
+  // Smallest distance allowed between two stars (in % of the sky)
+  const MIN_STAR_DISTANCE = 5;
+
+  // Try spots until one isn't too close to the stars already placed
+  function findFreePosition(star, index, placedPositions) {
+    let position = getStarPosition(star, index, 0);
+
+    for (let attempt = 1; attempt < 30; attempt++) {
+      const tooClose = placedPositions.some((other) => {
+        return getDistance(position, other) < MIN_STAR_DISTANCE;
+      });
+
+      if (!tooClose) {
+        return position;
+      }
+
+      position = getStarPosition(star, index, attempt);
+    }
+    return position;
+  }
   // Create a clickable star
   function createStar(star, index, position) {
     const element = document.createElement("button");
@@ -346,8 +366,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Draw a glowing thread between the new star and its echo
   function showEcho(newId, echo) {
-    const start = getStarPosition({ id: newId }, 0);
-    const end = getStarPosition({ id: echo.id }, 0);
+    const newStar = starfield.querySelector(`[data-id="${newId}"]`);
+    const echoStar = starfield.querySelector(`[data-id="${echo.id}"]`);
+
+    if (!newStar || !echoStar) {
+      return;
+    }
+
+    // Read each star's position from its style, for example "34%" becomes 34
+    const start = {
+      x: parseFloat(newStar.style.left),
+      y: parseFloat(newStar.style.top),
+    };
+    const end = {
+      x: parseFloat(echoStar.style.left),
+      y: parseFloat(echoStar.style.top),
+    };
 
     const svg = createConnectionLayer();
     const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
@@ -366,15 +400,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // Wait for the new star to finish rising before the echo appears
     setTimeout(() => {
       starfield.appendChild(svg);
-
-      const echoStar = starfield.querySelector(`[data-id="${echo.id}"]`);
-
-      if (echoStar) {
-        echoStar.classList.add("echo-star");
-      }
+      echoStar.classList.add("echo-star");
     }, 2200);
   }
-
   // Retrieve submissions from Flask
   async function loadStars() {
     skyMessage.textContent = "";
@@ -417,12 +445,26 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      // Calculate star positions
+      // // Calculate star positions
+      // const starsWithPositions = stars.map((star, index) => {
+      //   return {
+      //     star: star,
+      //     index: index,
+      //     position: getStarPosition(star, index),
+      //   };
+      // });
+
+      // Calculate star positions, keeping stars apart from each other
+      const placedPositions = [];
+
       const starsWithPositions = stars.map((star, index) => {
+        const position = findFreePosition(star, index, placedPositions);
+        placedPositions.push(position);
+
         return {
           star: star,
           index: index,
-          position: getStarPosition(star, index),
+          position: position,
         };
       });
 
