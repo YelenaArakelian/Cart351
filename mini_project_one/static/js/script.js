@@ -79,6 +79,10 @@ document.addEventListener("DOMContentLoaded", () => {
   let filterEmotion = "";
   let filterDate = "";
 
+  // these are used to keep track of which stars are currently shown in the sky
+  let shownStarIds = [];
+  let liveStarIds = [];
+
   const legendButtons = document.querySelectorAll(".legend-btn");
   const dateFilter = document.getElementById("dateFilter");
   const allNightsBtn = document.getElementById("allNightsBtn");
@@ -112,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
     loadStars();
   });
 
-  // Remove all filters (used after leaving a new star)
+  // this resets the filters so that the new star is visible in the sky
   function resetFilters() {
     filterEmotion = "";
     filterDate = "";
@@ -403,30 +407,38 @@ document.addEventListener("DOMContentLoaded", () => {
       echoStar.classList.add("echo-star");
     }, 2200);
   }
+
+  // this builds the query string for the API request based on the selected filters
+  function getFilterQuery() {
+    const params = new URLSearchParams();
+
+    if (filterEmotion) {
+      params.append("emotion", filterEmotion);
+    }
+
+    if (filterDate) {
+      params.append("date", filterDate);
+      params.append("offset", new Date().getTimezoneOffset());
+    }
+
+    return params.toString();
+  }
+
   // Retrieve submissions from Flask
   async function loadStars() {
     skyMessage.textContent = "";
 
     try {
       // this builds the query string for the API request based on the selected filters
-      const params = new URLSearchParams();
-
-      if (filterEmotion) {
-        params.append("emotion", filterEmotion);
-      }
-
-      if (filterDate) {
-        params.append("date", filterDate);
-        params.append("offset", new Date().getTimezoneOffset());
-      }
-
-      const response = await fetch("/api/stars?" + params.toString());
+      const response = await fetch("/api/stars?" + getFilterQuery());
 
       if (!response.ok) {
         throw new Error("Could not retrieve stars.");
       }
 
       const stars = await response.json();
+
+      shownStarIds = stars.map((star) => star.id); // this is used to keep track of which stars are currently shown in the sky
 
       starfield.replaceChildren();
 
@@ -444,15 +456,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         return;
       }
-
-      // // Calculate star positions
-      // const starsWithPositions = stars.map((star, index) => {
-      //   return {
-      //     star: star,
-      //     index: index,
-      //     position: getStarPosition(star, index),
-      //   };
-      // });
 
       // Calculate star positions, keeping stars apart from each other
       const placedPositions = [];
@@ -480,7 +483,7 @@ document.addEventListener("DOMContentLoaded", () => {
         starfield.appendChild(element);
 
         // Animate the newly submitted star
-        if (item.star.id === newStarId) {
+        if (item.star.id === newStarId || liveStarIds.includes(item.star.id)) {
           requestAnimationFrame(() => {
             animateNewStar(element);
           });
@@ -587,6 +590,43 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   });
+
+  // Check for stars left by other visitors
+  async function checkForNewStars() {
+    // Only check while the sky is open, and don't interrupt someone reading a star
+    if (skySection.hidden || !starDetails.hidden) {
+      return;
+    }
+
+    try {
+      const response = await fetch("/api/stars?" + getFilterQuery());
+
+      if (!response.ok) {
+        return;
+      }
+
+      const stars = await response.json();
+
+      // Find stars that aren't on screen yet
+      const newStars = stars.filter((star) => !shownStarIds.includes(star.id));
+
+      if (newStars.length === 0) {
+        return;
+      }
+
+      // Redraw the sky so the new stars rise in
+      liveStarIds = newStars.map((star) => star.id);
+      await loadStars();
+      liveStarIds = [];
+
+      skyMessage.textContent = "A stranger just left a star.";
+    } catch (error) {
+      console.error("Error checking for new stars:", error);
+    }
+  }
+
+  // Ask Flask for new stars every 10 seconds
+  setInterval(checkForNewStars, 10000);
 
   // Start on the homepage
   showSection(home);

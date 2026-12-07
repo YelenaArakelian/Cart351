@@ -394,7 +394,7 @@ body:has(#starFormSection:not([hidden])) {
 
 /* NIGHT FILTER */
 
-.night-filter {
+.day-filter {
   display: flex;
   justify-content: center;
   align-items: center;
