@@ -3,6 +3,14 @@
 **CART 351 – Mini Project Two**  
 **Yelena Arakelian**
 
+# Constellations of Strangers
+
+**CART 351 – Mini Project Two**  
+**Yelena Arakelian**
+
+**Live website:** https://constellations-of-strangers.onrender.com/
+_(The site is on a free server, so the first visit can take up to a minute to load.)_
+
 ## Project Description
 
 Constellations of Strangers is an interactive website where users can anonymously share their thoughts and emotions. The purpose of this project is to remind people that they are not alone in what they are going through. Sometimes, people feel like they are the only ones dealing with a certain situation or experiencing a particular emotion. However, even though everyone has different experiences, we often share similar feelings without realizing it. I wanted to create a space where people could express themselves without having to reveal their identities. Through this project, I hope visitors can discover that other people may be experiencing something similar to them.
@@ -17,7 +25,7 @@ For the visual design, I chose a pixel-art-inspired galaxy with animated backgro
 
 ## Mini Project Two Update
 
-For Mini Project Two, I continued working on Constellations of Strangers instead of starting a new project. I based the changes on the feedback I received from my professor and classmates. The biggest change is that the stars are now saved permanently in a MongoDB Atlas database instead of a JSON file. In Mini Project One, the JSON file was not uploaded to GitHub, which is why the constellation could not be shown properly during my presentation. Now, every star is stored in the cloud, so the same sky appears on any computer.
+For Mini Project Two, I continued working on Constellations of Strangers instead of starting a new project. I based the changes on the feedback I received from my professor and classmates. The biggest change is that the stars are now saved permanently in a MongoDB Atlas database instead of a JSON file. In Mini Project One, the JSON file was not uploaded to GitHub, which is why the constellation could not be shown properly during my presentation. Now, every star is stored in the cloud, so the same sky appears on any computer. The website is also hosted on Render, so anyone can visit it and leave a star without installing anything.
 
 Visitors can now filter the sky. The colour legend at the top shows what each colour means, and each emotion can be clicked to show only those stars. There is also a date picker that shows the stars that were left on a specific day. These filters send a request to Flask, which turns them into a MongoDB query. This also helps with overcrowding, since the sky can be explored one emotion or one day at a time while older stars stay saved in the database. I also changed how stars are placed, so they look for a free spot instead of landing on top of each other.
 
@@ -36,7 +44,7 @@ The sky also changes based on the emotions it holds. A server-side JSON file, em
 ## Resources
 
 - HTML, CSS, JavaScript, Flask, Python, and JSON
-- MongoDB Atlas, Flask-PyMongo, and python-dotenv (Mini Project Two)
+- MongoDB Atlas, Flask-PyMongo, python-dotenv, Render, and Gunicorn (Mini Project Two)
 - Custom font from DaFont: https://www.dafont.com/worldstar.font?text=Constellations+of+Strangers&back=theme
 - ChatGPT and Claude for debugging, organisation and layout assistance.
 
