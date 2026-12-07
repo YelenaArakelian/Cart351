@@ -21,7 +21,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const thoughtInput = document.getElementById("thought");
   const emotionInput = document.getElementById("emotion");
   const formMessage = document.getElementById("formMessage");
-  const starsList = document.getElementById("starsList");
 
   // Collective sky
   const starfield = document.getElementById("starfield");
@@ -106,13 +105,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Choosing a date shows that night's sky
+  // Choosing a date shows that day's sky
   dateFilter.addEventListener("change", () => {
     filterDate = dateFilter.value;
     loadStars();
   });
 
-  // Go back to every night
+  // Go back to every day
   allNightsBtn.addEventListener("click", () => {
     dateFilter.value = "";
     filterDate = "";
@@ -220,7 +219,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     element.type = "button";
     element.className = "data-star";
-    element.dataset.id = star.id; // this is used to identify the newly added star for animation
+    element.dataset.id = star.id; // lets us find this star later
 
     element.style.left = position.x + "%";
     element.style.top = position.y + "%";
@@ -490,10 +489,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       starfield.replaceChildren();
 
-      if (starsList) {
-        starsList.replaceChildren();
-      }
-
       if (stars.length === 0) {
         if (filterEmotion || filterDate) {
           skyMessage.textContent =
@@ -535,15 +530,6 @@ document.addEventListener("DOMContentLoaded", () => {
           requestAnimationFrame(() => {
             animateNewStar(element);
           });
-        }
-
-        // Update the original list
-        if (starsList) {
-          const listItem = document.createElement("li");
-
-          listItem.textContent = `${item.star.emotion}: ${item.star.thought}`;
-
-          starsList.appendChild(listItem);
         }
       });
     } catch (error) {

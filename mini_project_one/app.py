@@ -19,8 +19,6 @@ mongo = PyMongo(app)
 # The MongoDB collection that stores every star
 stars_collection = mongo.db.stars
 
-# Old JSON file from Mini-Project One (only used to import the old stars)
-DATA_FILE = os.path.join(app.root_path, "data", "stars.json")
 # Server-side JSON file that defines how each emotion looks in the sky
 EMOTIONS_FILE = os.path.join(app.root_path, "data", "emotions.json")
 
@@ -112,7 +110,7 @@ def get_stars():
     if emotion in EMOTIONS:
         query["emotion"] = emotion
 
-    # Night filter, for example /api/stars?date=2026-12-05&offset=300
+    # This filter is for the date picker
     date_text = request.args.get("date")
 
     if date_text:
@@ -182,33 +180,6 @@ def add_star():
         "star": format_star(new_star),
         "echo": echo
     }), 201
-
-# this route imports stars from a JSON file into MongoDB
-@app.route("/importJSON")
-def import_json():
-    with open(DATA_FILE, "r", encoding="utf-8") as file:
-        old_stars = json.load(file)
-
-    imported = 0
-
-    for star in old_stars:
-        # Skip stars that are already in the database
-        if stars_collection.find_one({"id": star["id"]}):
-            continue
-
-        star["created_at"] = datetime.fromisoformat(star["created_at"])
-        stars_collection.insert_one(star)
-        imported += 1
-
-    return jsonify({"imported": imported})
-
-
-# Temporary route to check the database connection
-@app.route("/testDB")
-def test_db():
-    collections = mongo.db.list_collection_names()
-    return jsonify({"connected": True, "collections": collections})
-
 
 if __name__ == "__main__":
     app.run(debug=True)

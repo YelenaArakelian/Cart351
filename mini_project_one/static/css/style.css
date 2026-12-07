@@ -296,12 +296,6 @@ body:has(#starFormSection:not([hidden])) {
   display: none;
 }
 
-/* Hide the test list */
-
-#savedStars {
-  display: none;
-}
-
 /* COLLECTIVE CONSTELLATION */
 
 #skySection {
