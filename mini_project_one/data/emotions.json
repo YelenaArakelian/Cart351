@@ -1,0 +1,32 @@
+{
+  "hope": {
+    "color": "#95f5a3",
+    "tint": "rgba(149, 245, 163, 0.18)",
+    "mood": "The sky leans toward hope."
+  },
+  "joy": {
+    "color": "#ffd4a8",
+    "tint": "rgba(255, 212, 168, 0.18)",
+    "mood": "The sky leans toward joy."
+  },
+  "nostalgia": {
+    "color": "#c6a8f0",
+    "tint": "rgba(198, 168, 240, 0.2)",
+    "mood": "The sky leans toward nostalgia."
+  },
+  "sadness": {
+    "color": "#729bda",
+    "tint": "rgba(114, 155, 218, 0.25)",
+    "mood": "The sky leans toward sadness."
+  },
+  "loneliness": {
+    "color": "#a1adbb",
+    "tint": "rgba(161, 173, 187, 0.16)",
+    "mood": "The sky leans toward loneliness."
+  },
+  "calm": {
+    "color": "#a4f3e9",
+    "tint": "rgba(164, 243, 233, 0.18)",
+    "mood": "The sky leans toward calm."
+  }
+}

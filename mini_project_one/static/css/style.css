@@ -846,3 +846,23 @@ body:has(#starFormSection:not([hidden])) {
     transition: none !important;
   }
 }
+
+/* SKY ATMOSPHERE */
+
+/* Covers the whole sky and gets tinted by JavaScript */
+#skyTint {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none; /* clicks pass through to the stars */
+  mix-blend-mode: screen; /* lightens the background like glowing light */
+  transition: opacity 1.5s ease;
+}
+
+#skyMood {
+  margin: 12px 0 0;
+  color: #e0d4ff;
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+}

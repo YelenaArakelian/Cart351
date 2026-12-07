@@ -30,6 +30,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const selectedEmotion = document.getElementById("selectedEmotion");
   const closeDetailsBtn = document.getElementById("closeDetailsBtn");
   const skyMessage = document.getElementById("skyMessage");
+  const skyTint = document.getElementById("skyTint");
+  const skyMood = document.getElementById("skyMood");
+  let emotionSettings = {};
 
   // Check for missing elements
   const requiredElements = {
@@ -424,6 +427,50 @@ document.addEventListener("DOMContentLoaded", () => {
     return params.toString();
   }
 
+  // Load the emotion settings from the server-side JSON file
+  async function loadEmotionSettings() {
+    try {
+      const response = await fetch("/api/emotions");
+      emotionSettings = await response.json();
+
+      Object.entries(emotionSettings).forEach(([emotion, settings]) => {
+        emotionColors[emotion] = settings.color;
+      });
+    } catch (error) {
+      console.error("Error loading emotion settings:", error);
+    }
+  }
+
+  // Tint the sky with the most common emotions of the stars being shown
+  function updateAtmosphere(stars) {
+    const counts = {};
+
+    stars.forEach((star) => {
+      counts[star.emotion] = (counts[star.emotion] || 0) + 1;
+    });
+
+    // Sort emotions from most to least common
+    const ranked = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+
+    const first = emotionSettings[ranked[0]];
+    const second = emotionSettings[ranked[1]] || first;
+
+    // This is used to show the mood line for the most common emotion
+    if (!first) {
+      skyTint.style.opacity = 0;
+      skyMood.textContent = "";
+      return;
+    }
+
+    // Two soft glows: the most common emotion and the second most common
+    skyTint.style.background =
+      `radial-gradient(circle at 25% 35%, ${first.tint}, transparent 60%), ` +
+      `radial-gradient(circle at 75% 70%, ${second.tint}, transparent 55%)`;
+
+    skyTint.style.opacity = 1;
+    skyMood.textContent = first.mood;
+  }
+
   // Retrieve submissions from Flask
   async function loadStars() {
     skyMessage.textContent = "";
@@ -439,6 +486,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const stars = await response.json();
 
       shownStarIds = stars.map((star) => star.id); // this is used to keep track of which stars are currently shown in the sky
+      updateAtmosphere(stars);
 
       starfield.replaceChildren();
 
@@ -631,6 +679,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Start on the homepage
   showSection(home);
 
-  // Load previously saved submissions
-  loadStars();
+  loadEmotionSettings().then(() => {
+    loadStars();
+  });
 });

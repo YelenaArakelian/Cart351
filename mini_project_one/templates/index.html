@@ -65,6 +65,8 @@
 
     <!-- Interactive Constellation -->
     <section id="skySection" hidden>
+      <!-- Colour layer that changes with the emotions in the sky -->
+      <div id="skyTint"></div>
       <header class="sky-header">
         <button id="skyBackBtn">← Home</button>
 
@@ -130,6 +132,9 @@
         <input type="date" id="dateFilter" />
         <button id="allNightsBtn">All days</button>
       </div>
+
+      <!-- Describes the sky's current emotional atmosphere -->
+      <p id="skyMood"></p>
 
       <!-- Message displayed after submitting a star -->
       <p id="skyMessage" role="status"></p>

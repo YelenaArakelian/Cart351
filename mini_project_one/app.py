@@ -21,6 +21,8 @@ stars_collection = mongo.db.stars
 
 # Old JSON file from Mini-Project One (only used to import the old stars)
 DATA_FILE = os.path.join(app.root_path, "data", "stars.json")
+# Server-side JSON file that defines how each emotion looks in the sky
+EMOTIONS_FILE = os.path.join(app.root_path, "data", "emotions.json")
 
 EMOTIONS = [
     "hope", "joy", "nostalgia",
@@ -134,6 +136,13 @@ def get_stars():
         stars.append(format_star(star))
 
     return jsonify(stars)
+
+
+# Send the emotion settings (colours, sky tints, mood lines) to JavaScript
+@app.route("/api/emotions")
+def get_emotions():
+    with open(EMOTIONS_FILE, "r", encoding="utf-8") as file:
+        return jsonify(json.load(file))
 
 # Receive and save a new star
 @app.route("/api/stars", methods=["POST"])
