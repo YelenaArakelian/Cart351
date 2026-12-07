@@ -3,11 +3,6 @@
 **CART 351 – Mini Project Two**  
 **Yelena Arakelian**
 
-# Constellations of Strangers
-
-**CART 351 – Mini Project Two**  
-**Yelena Arakelian**
-
 **Live website:** https://constellations-of-strangers.onrender.com/
 _(The site is on a free server, so the first visit can take up to a minute to load.)_
 
